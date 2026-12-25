@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<meta name="theme-color" content="#2b3bbf">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Бренды ДРК">
 <title>Магазин Института ДРК: бренды профессиональной косметики</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -301,6 +308,13 @@ body{margin:0;background:#fff}
 .ds-newstrip button{border:1px solid #f0b9cd;background:#fff;color:#a3245a;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;cursor:pointer}
 .ds-newstrip button:hover,.ds-newstrip button[aria-pressed="true"]{background:#e94f87;border-color:#e94f87;color:#fff}
 </style>
+<style id="ds-pwa-css">
+#drk-shop #ds-install{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:11px;background:#2b3bbf;color:#fff!important;font:600 14px/1 Inter,Arial,sans-serif;padding:11px 15px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 18px rgba(43,59,191,.22);transition:background .15s,transform .15s}
+#drk-shop #ds-install:hover{background:#223099;transform:translateY(-1px)}
+#drk-shop #ds-install[hidden]{display:none!important}
+#drk-shop #ds-install svg{width:17px;height:17px;flex:0 0 auto}
+@media(max-width:560px){#drk-shop #ds-install .t{display:none}#drk-shop #ds-install{padding:11px 12px}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><filter id="ds-blue" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 0.2235 0 0 0 0 0.3098 0 0 0 0 0.851 0 0 0 1 0"/></filter></defs></svg>
@@ -313,6 +327,7 @@ body{margin:0;background:#fff}
         <img src="https://static.tildacdn.com/tild6636-3431-4131-b230-633765363237/ChatGPT_Image_23__20.png" alt="Дом Русской Косметики" onerror="this.parentNode.classList.add('noimg')">
         <span class="ds-logo-text">Дом Русской<br>Косметики</span>
       </a>
+      <button id="ds-install" type="button" hidden aria-label="Установить приложение"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg><span class="t">Установить приложение</span></button>
       <div class="ds-header-msg" data-msg-slot="sm"></div>
     </div>
   </header>
@@ -711,6 +726,24 @@ $('#ds-facts').innerHTML = [`${DATA.brands.length} брендов`, `${DATA.prod
 $('#ds-fphone').textContent = CONTACTS.phone.replace(/^\+7(\d{3})(\d{3})(\d{2})(\d{2})$/, '+7 ($1) $2-$3-$4'); $('#ds-fphone').href = 'tel:' + CONTACTS.phone;
 $('#ds-fmail').textContent = CONTACTS.email; $('#ds-fmail').href = 'mailto:' + CONTACTS.email;
 renderSelects(); render();
+})();
+</script>
+<script>
+(function(){
+  var btn=document.getElementById('ds-install');
+  var deferred=null;
+  function toast(msg){var t=document.getElementById('ds-toast');if(!t){alert(msg);return;}t.textContent=msg;t.classList.add('on');setTimeout(function(){t.classList.remove('on');},5000);}
+  if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;if(btn)btn.hidden=false;});
+  window.addEventListener('appinstalled',function(){deferred=null;if(btn)btn.hidden=true;toast('Приложение установлено. Иконка «Бренды ДРК» уже на устройстве.');});
+  if(isIOS && !standalone && btn){btn.hidden=false;}
+  if(btn){btn.addEventListener('click',async function(){
+    if(deferred){deferred.prompt();try{await deferred.userChoice;}catch(_){}deferred=null;btn.hidden=true;return;}
+    if(isIOS){toast('Чтобы установить: нажмите «Поделиться» (квадрат со стрелкой ↑) внизу и выберите «На экран «Домой»».');return;}
+    toast('Откройте меню браузера (⋮ или значок установки в адресной строке) и выберите «Установить приложение».');
+  });}
 })();
 </script>
 </body>

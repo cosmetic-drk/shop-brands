@@ -1,23 +1,17 @@
 {
-  "name": "Магазин Института ДРК",
-  "short_name": "Магазин ДРК",
-  "description": "Каталог профессиональной косметики магазина Института «Дом Русской Косметики»: бренды, цены, описания, протоколы и 100% кешбэк на обучение.",
+  "name": "Магазин Института ДРК — бренды",
+  "short_name": "Бренды ДРК",
+  "description": "Профессиональная косметика: бренды, каталог, протоколы и материалы Института «Дом Русской Косметики».",
   "lang": "ru",
-  "id": "./",
-  "start_url": "./?source=pwa",
-  "scope": "./",
+  "start_url": ".",
+  "scope": ".",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#ffffff",
-  "theme_color": "#394fd9",
-  "categories": ["shopping", "business", "beauty"],
+  "theme_color": "#2b3bbf",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
-  ],
-  "shortcuts": [
-    { "name": "Каталог", "url": "./#ds-catalog", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
-    { "name": "Новые бренды", "url": "./#ds-brands", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
 }
